@@ -1,0 +1,15 @@
+{
+  "name": "byra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BYRA — AI-powered business analysis & startup mentor",
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix client",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --prefix client",
+    "start": "node server/src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

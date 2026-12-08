@@ -1,0 +1,18 @@
+{
+  "name": "byra-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BYRA API — AI business analysis & startup mentor backend",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch-path=./src src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}
