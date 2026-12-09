@@ -4,18 +4,19 @@ import { Compass } from 'lucide-react';
 import Layout from './components/Layout.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import { Empty, Skeleton } from './components/ui.jsx';
+import { loaders } from './lib/routes.js';
 
-const Ideas = lazy(() => import('./pages/Ideas.jsx'));
-const Validate = lazy(() => import('./pages/Validate.jsx'));
-const Swot = lazy(() => import('./pages/Swot.jsx'));
-const Market = lazy(() => import('./pages/Market.jsx'));
-const Competitors = lazy(() => import('./pages/Competitors.jsx'));
-const Plan = lazy(() => import('./pages/Plan.jsx'));
-const Pitch = lazy(() => import('./pages/Pitch.jsx'));
-const Mentor = lazy(() => import('./pages/Mentor.jsx'));
-const Ventures = lazy(() => import('./pages/Ventures.jsx'));
-const Reports = lazy(() => import('./pages/Reports.jsx'));
-const Settings = lazy(() => import('./pages/Settings.jsx'));
+const Ideas = lazy(loaders['/ideas']);
+const Validate = lazy(loaders['/validate']);
+const Swot = lazy(loaders['/swot']);
+const Market = lazy(loaders['/market']);
+const Competitors = lazy(loaders['/competitors']);
+const Plan = lazy(loaders['/plan']);
+const Pitch = lazy(loaders['/pitch']);
+const Mentor = lazy(loaders['/mentor']);
+const Ventures = lazy(loaders['/ventures']);
+const Reports = lazy(loaders['/reports']);
+const Settings = lazy(loaders['/settings']);
 
 function PageLoader() {
   return (

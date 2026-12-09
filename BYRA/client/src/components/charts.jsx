@@ -7,6 +7,7 @@ function Tooltip({ x, y, children }) {
       position: 'absolute', left: x, top: y, transform: 'translate(-50%, calc(-100% - 10px))', pointerEvents: 'none',
       background: 'var(--card-3)', border: '1px solid var(--line-2)', borderRadius: 10, padding: '8px 10px',
       boxShadow: 'var(--shadow)', fontSize: 12, whiteSpace: 'nowrap', zIndex: 5,
+      animation: 'tooltip-in .16s var(--ease) both', transition: 'left .18s var(--ease), top .18s var(--ease)',
     }}>{children}</div>
   );
 }
@@ -62,7 +63,8 @@ export function FinancialBars({ years = [], currency, height = 240 }) {
                   return (
                     <path key={s.key}
                       d={`M${x},${padT + plotH} V${top + r} Q${x},${top} ${x + r},${top} H${x + barW - r} Q${x + barW},${top} ${x + barW},${top + r} V${padT + plotH} Z`}
-                      fill={s.color} opacity={hover && hover.g !== gi ? 0.45 : 1} style={{ transition: 'opacity .15s' }} />
+                      className="chart-bar" fill={s.color} opacity={hover && hover.g !== gi ? 0.45 : 1}
+                      style={{ transition: 'opacity .2s', animationDelay: `${gi * 90 + si * 45}ms` }} />
                   );
                 })}
                 <rect x={cx - groupW / 2} y={padT} width={groupW} height={plotH} fill="transparent"
@@ -113,7 +115,8 @@ export function PositionMap({ points = [], xAxis = 'Price', yAxis = 'Specialisat
         {points.map((p, i) => {
           const cx = px(p.x), cy = py(p.y);
           return (
-            <g key={p.name} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} style={{ cursor: 'default' }}>
+            <g key={p.name} className="chart-dot" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}
+              style={{ cursor: 'default', animationDelay: `${120 + i * 50}ms` }}>
               <circle cx={cx} cy={cy} r="16" fill="transparent" />
               {p.you && <circle cx={cx} cy={cy} r="13" fill="var(--accent-soft)" stroke="var(--accent-line)" />}
               <circle cx={cx} cy={cy} r={p.you ? 7 : 5.5} fill={p.you ? 'var(--accent-text)' : 'var(--text-3)'} stroke="var(--card-2)" strokeWidth="2" />
@@ -142,7 +145,10 @@ export function ShareBar({ items = [] }) {
       <div style={{ display: 'flex', gap: 2, height: 14, borderRadius: 6, overflow: 'hidden' }} role="img" aria-label="Customer segment shares">
         {items.map((s, i) => (
           <div key={s.name} title={`${s.name}: ${s.share}%`} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}
-            style={{ width: `${s.share}%`, background: colors[i % colors.length], opacity: hover != null && hover !== i ? 0.45 : 1, transition: 'opacity .15s' }} />
+            style={{
+              width: `${s.share}%`, background: colors[i % colors.length], opacity: hover != null && hover !== i ? 0.45 : 1, transition: 'opacity .2s',
+              transformOrigin: 'left center', animation: `meter-in .8s var(--ease) ${i * 120}ms both`,
+            }} />
         ))}
       </div>
       <div className="row row-wrap mt-3" style={{ gap: 18 }}>
@@ -163,13 +169,13 @@ export function HBars({ items = [], format = (v) => `${v}%`, max }) {
   const m = max || Math.max(...items.map((i) => i.value), 1);
   return (
     <div className="stack" style={{ gap: 12 }}>
-      {items.map((it) => (
+      {items.map((it, i) => (
         <div key={it.label} title={`${it.label}: ${format(it.value)}`}>
           <div className="row between" style={{ fontSize: 13, marginBottom: 6 }}>
             <span style={{ color: 'var(--text)' }}>{it.label}</span>
             <span className="tnum muted" style={{ fontWeight: 600 }}>{format(it.value)}</span>
           </div>
-          <div className="meter"><i style={{ width: `${(it.value / m) * 100}%` }} /></div>
+          <div className="meter"><i style={{ width: `${(it.value / m) * 100}%`, animationDelay: `${100 + i * 70}ms` }} /></div>
         </div>
       ))}
     </div>

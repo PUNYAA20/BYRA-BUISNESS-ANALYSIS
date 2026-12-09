@@ -55,7 +55,17 @@ export function AppProvider({ children }) {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#08080A' : '#F5F5F1');
     try { localStorage.setItem('byra.theme', theme); } catch { /* storage unavailable */ }
   }, [theme]);
-  const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
+  const themeTimer = useRef(0);
+  const toggleTheme = useCallback(() => {
+    // Cross-fade colours for a moment instead of snapping between themes.
+    const root = document.documentElement;
+    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('theme-switching');
+      clearTimeout(themeTimer.current);
+      themeTimer.current = setTimeout(() => root.classList.remove('theme-switching'), 450);
+    }
+    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const setCurrency = useCallback((c) => { setCurrencyState(c); ls.set('byra.currency', c); }, []);
 

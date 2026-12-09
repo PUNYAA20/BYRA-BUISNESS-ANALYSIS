@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Cpu, Download, Lightbulb, Loader2, Plus, RefreshCw, Sparkles, Wand2 } from 'lucide-react';
 import { useApp } from '../lib/store.jsx';
 import { MODULES, categoryOf, moduleOf } from '../lib/catalog.js';
@@ -72,8 +72,16 @@ function Thinking({ kind }) {
         </div>
         <ol className="list-clean" style={{ gap: 12 }}>
           {steps.map((s, j) => (
-            <li key={s} style={{ color: j <= i ? 'var(--text)' : 'var(--text-3)', alignItems: 'center', transition: 'color .3s' }}>
-              {j < i ? <Check size={16} className="accent-text" /> : j === i ? <Loader2 size={16} className="spin violet-text" /> : <span style={{ width: 16, height: 16, borderRadius: 99, border: '1.5px solid var(--line-2)', flexShrink: 0 }} />}
+            <li key={s} style={{ color: j <= i ? 'var(--text)' : 'var(--text-3)', alignItems: 'center', transition: 'color .4s var(--ease)' }}>
+              <span style={{ width: 16, height: 16, display: 'grid', flexShrink: 0 }}>
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span key={j < i ? 'done' : j === i ? 'now' : 'todo'} style={{ display: 'grid', gridArea: '1 / 1' }}
+                    initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.3, opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 600, damping: 26 }}>
+                    {j < i ? <Check size={16} className="accent-text" /> : j === i ? <Loader2 size={16} className="spin violet-text" /> : <span style={{ width: 16, height: 16, borderRadius: 99, border: '1.5px solid var(--line-2)' }} />}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
               {s}
             </li>
           ))}

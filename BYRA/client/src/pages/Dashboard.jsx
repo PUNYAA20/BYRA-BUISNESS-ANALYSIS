@@ -8,7 +8,7 @@ import { useApp } from '../lib/store.jsx';
 import { MODULES, categoryOf, readiness, stageOf } from '../lib/catalog.js';
 import { greeting, timeAgo } from '../lib/format.js';
 import { useLayout } from '../components/Layout.jsx';
-import { ScoreRing, stagger } from '../components/ui.jsx';
+import { CountUp, ScoreRing, stagger } from '../components/ui.jsx';
 import NewVentureModal from '../components/NewVentureModal.jsx';
 
 export default function Dashboard() {
@@ -31,7 +31,7 @@ export default function Dashboard() {
           <motion.div key={s.label} {...stagger(i)}>
             <Link to={s.to} className="card card-hover card-pad stat-tile">
               <div className="row between"><span className="muted" style={{ fontSize: 13 }}>{s.label}</span><s.icon size={16} className="faint" /></div>
-              <div className="stat-value">{s.value}</div>
+              <div className="stat-value">{typeof s.value === 'number' ? <CountUp value={s.value} /> : s.value}</div>
               {s.sub && <div className="faint" style={{ fontSize: 12 }}>{s.sub}</div>}
             </Link>
           </motion.div>

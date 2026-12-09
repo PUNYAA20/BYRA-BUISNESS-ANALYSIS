@@ -53,7 +53,7 @@
   width: 32px; height: 32px; border-radius: 50%;
   display: grid; place-items: center;
   border: 1.5px solid var(--line-2); background: var(--card); color: var(--text-3);
-  transition: all 0.2s var(--ease);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .journey-step:hover .journey-node { border-color: var(--line-3); color: var(--text); transform: translateY(-1px); }
 .journey-step.done .journey-node { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -70,7 +70,7 @@
 @media (max-width: 1100px) { .dash-grid { grid-template-columns: minmax(0, 1fr); } }
 .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .tool-tile { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 18px; height: 100%; }
-.tool-arrow { position: absolute; right: 16px; bottom: 16px; color: var(--text-3); opacity: 0; transform: translate(-4px, 4px); transition: all 0.25s var(--ease); }
+.tool-arrow { position: absolute; right: 16px; bottom: 16px; color: var(--text-3); opacity: 0; transform: translate(-4px, 4px); transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .tool-tile:hover .tool-arrow { opacity: 1; transform: none; color: var(--accent-text); }
 
 .mentor-card { background: linear-gradient(160deg, color-mix(in srgb, var(--violet) 9%, var(--card)), var(--card) 60%); }
@@ -80,7 +80,7 @@
   padding: 9px 12px; border-radius: var(--radius-sm);
   border: 1px solid var(--line); background: var(--card-2);
   text-align: left; font-size: 12.5px; color: var(--text-2);
-  transition: all 0.15s;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .suggestion:hover:not(:disabled) { border-color: var(--violet-line); color: var(--text); background: var(--violet-soft); }
 .suggestion svg { flex-shrink: 0; }
@@ -108,7 +108,7 @@
   height: 36px; padding: 0 10px; border-radius: 9px;
   border: 1px solid var(--line); background: var(--card-2);
   color: var(--text-2); font-size: 12.5px; font-weight: 500; text-align: left;
-  transition: all 0.15s; white-space: nowrap; overflow: hidden;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); white-space: nowrap; overflow: hidden;
 }
 .cat-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
 .cat-chip:hover { color: var(--text); border-color: var(--line-3); }
@@ -136,7 +136,7 @@
 .idea-metrics { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--radius); background: var(--card-2); border: 1px solid var(--line); }
 .diff-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--card-3); border: 1px solid var(--line-2); }
 .diff-dot.on { background: var(--violet); border-color: var(--violet); }
-.compare-check { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: var(--text-3); cursor: pointer; transition: all 0.15s; }
+.compare-check { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: var(--text-3); cursor: pointer; transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .compare-check:hover { background: var(--hover); color: var(--text); }
 .compare-check input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .compare-check:has(input:checked) { color: var(--violet); background: var(--violet-soft); }
@@ -216,7 +216,7 @@
 .plan-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; }
 @media (max-width: 1024px) { .plan-layout { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
 .toc { position: sticky; top: calc(var(--topbar-h) + 20px); display: flex; flex-direction: column; gap: 1px; }
-.toc a { display: flex; gap: 10px; padding: 6px 10px; border-radius: 7px; font-size: 13px; color: var(--text-3); transition: all 0.15s; }
+.toc a { display: flex; gap: 10px; padding: 6px 10px; border-radius: 7px; font-size: 13px; color: var(--text-3); transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .toc a .mono { font-size: 10.5px; padding-top: 2px; }
 .toc a:hover { color: var(--text); background: var(--hover); }
 .toc a.on { color: var(--text); background: var(--card-2); box-shadow: inset 2px 0 0 var(--accent-text); }
@@ -258,7 +258,7 @@
   width: 42px; height: 42px; border-radius: 50%;
   display: grid; place-items: center;
   border: 1px solid var(--line-2); background: color-mix(in srgb, var(--card) 80%, transparent); backdrop-filter: blur(8px);
-  box-shadow: var(--shadow); transition: all 0.15s;
+  box-shadow: var(--shadow); transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .deck-nav:hover:not(:disabled) { background: var(--card-3); }
 .deck-nav:disabled { opacity: 0; pointer-events: none; }
@@ -293,7 +293,7 @@
 .slide-chart-bars i.exp { background: var(--s-exp); }
 
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.thumb { padding: 0; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: none; transition: all 0.15s; }
+.thumb { padding: 0; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: none; transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .thumb:hover { border-color: var(--line-3); transform: translateY(-1px); }
 .thumb.on { border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--accent-soft); }
 .thumb-inner { container-type: inline-size; aspect-ratio: 16 / 9; pointer-events: none; }
@@ -311,7 +311,7 @@
 .chat-orb { width: 76px; height: 76px; border-radius: 24px; display: grid; place-items: center; background: radial-gradient(circle at 30% 20%, var(--violet-soft), transparent 70%), var(--card); border: 1px solid var(--line-2); box-shadow: 0 0 60px -10px var(--violet); margin-bottom: 8px; }
 .starter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 24px; width: 100%; text-align: left; }
 @media (max-width: 760px) { .starter-grid { grid-template-columns: 1fr; } }
-.starter { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); text-align: left; transition: all 0.2s var(--ease); }
+.starter { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); text-align: left; transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .starter:hover { border-color: var(--line-3); transform: translateY(-2px); box-shadow: var(--shadow); }
 .starter strong { font-size: 13.5px; font-weight: 600; }
 .starter span { font-size: 12px; line-height: 1.45; }
